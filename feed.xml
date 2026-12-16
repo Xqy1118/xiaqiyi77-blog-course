@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>77 · Notes &amp; Works</title>
+    <link>https://blog.xiaqiyi77.club/</link>
+    <atom:link href="https://blog.xiaqiyi77.club/feed.xml" rel="self" type="application/rss+xml" />
+    <description>一个学生的编程学习记录：C++、前端，和一些自己做的小工具。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>当算法替我们做决定：AI 伦理的四个现场</title>
+      <link>https://blog.xiaqiyi77.club/blog/ai-ethics-and-our-place/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/ai-ethics-and-our-place/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>招聘偏见、深度伪造、版权之争、责任归属——当算法替我们做决定，四个现场暴露了技术之外真正难解的问题。</description>
+    </item>
+    <item>
+      <title>三次浪潮、两次寒冬：AI 七十年简史</title>
+      <link>https://blog.xiaqiyi77.club/blog/ai-winters-and-springs/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/ai-winters-and-springs/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>从图灵之问到 2012 的转折，再到今天的大模型，AI 七十年其实只有一条规律：每次热潮，承诺都跑在能力前面。</description>
+    </item>
+    <item>
+      <title>从 GAN 到扩散模型：AI 是怎么画画的</title>
+      <link>https://blog.xiaqiyi77.club/blog/diffusion-models-generative-ai/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/diffusion-models-generative-ai/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>AI 怎么凭空画出一张图？从 GAN 的对抗博弈、VAE 的压缩重建，到扩散模型先加噪再擦出来的两半，一次讲清。</description>
+    </item>
+    <item>
+      <title>从试错到 AlphaGo：强化学习的一条线</title>
+      <link>https://blog.xiaqiyi77.club/blog/reinforcement-learning-to-alphago/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/reinforcement-learning-to-alphago/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>机器只靠一个奖励数字，怎么就学会了下棋？从探索与利用的纠结，到 AlphaGo 第 37 手背后的思路。</description>
+    </item>
+    <item>
+      <title>大语言模型是怎么说话的</title>
+      <link>https://blog.xiaqiyi77.club/blog/how-large-language-models-talk/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/how-large-language-models-talk/</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>你问大模型一句话，它做的其实只是根据上文猜下一个词。就是这么一个简单的动作，配上海量数据与人类反馈，长成了今天的样子。</description>
+    </item>
+    <item>
+      <title>一篇论文改写了 NLP：注意力机制是什么</title>
+      <link>https://blog.xiaqiyi77.club/blog/attention-is-all-you-need/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/attention-is-all-you-need/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>循环神经网络读句子只能逐字前进，记不住远处，也没法并行。2017 年一篇论文用注意力让词彼此对视，彻底改写了自然语言处理。</description>
+    </item>
+    <item>
+      <title>从卷积到 ViT：机器是怎么看见世界的</title>
+      <link>https://blog.xiaqiyi77.club/blog/computer-vision-cnn-to-vit/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/computer-vision-cnn-to-vit/</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>像素对机器只是一堆数字：卷积核用小窗口找边、层层拼出物体，ViT 则把图切成补丁当词喂给 Transformer。</description>
+    </item>
+    <item>
+      <title>2012 年那场比赛：深度学习为什么突然就赢了</title>
+      <link>https://blog.xiaqiyi77.club/blog/deep-learning-takeoff-2012/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/deep-learning-takeoff-2012/</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>2012 年，一支叫 AlexNet 的神经网络在图像识别比赛上把错误率砍掉近一半，靠数据、算力和训练技巧同时到位。</description>
+    </item>
+    <item>
+      <title>反向传播：神经网络是怎么学会东西的</title>
+      <link>https://blog.xiaqiyi77.club/blog/backprop-gradient-descent/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/backprop-gradient-descent/</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>神经网络学会东西，靠的不是魔法，而是一套下山的方法：先算错多少，再判断往哪走、走多快，反复循环，参数就一点点变聪明。</description>
+    </item>
+    <item>
+      <title>机器学习到底在学什么？</title>
+      <link>https://blog.xiaqiyi77.club/blog/machine-learning-in-plain-words/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/machine-learning-in-plain-words/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>把邮件分类、房价预测这些事交给程序时，与其一条条写死规则，不如让它从数据里自己找出规律——这就是机器学习在做的事。</description>
+    </item>
+    <item>
+      <title>我的第一个 C++ 程序：一个会出题的黑窗口</title>
+      <link>https://blog.xiaqiyi77.club/blog/my-first-cpp-program/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/my-first-cpp-program/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
+      <description>高中信息课上，别人还在背理论，我偷偷把例题改成了「自动出题机」。从那一刻起，我知道自己入坑了。</description>
+    </item>
+    <item>
+      <title>折磨了我一个月的指针，原来就一句话</title>
+      <link>https://blog.xiaqiyi77.club/blog/cpp-pointers-finally-click/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/cpp-pointers-finally-click/</guid>
+      <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
+      <category>C++</category>
+      <description>指针是 C++ 新手的第一个坎。我卡了整整一个月，直到把「指针就是门牌号」这句话真正想明白。</description>
+    </item>
+    <item>
+      <title>用 C++ 写了个贪吃蛇，踩了五个坑</title>
+      <link>https://blog.xiaqiyi77.club/blog/snake-game-in-cpp/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/snake-game-in-cpp/</guid>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
+      <category>C++</category>
+      <description>学完数组和循环，我给自己布置了一个「期末项目」：控制台贪吃蛇。三百行代码，五个坑，写完爽了一星期。</description>
+    </item>
+    <item>
+      <title>错题本 2.0：我的刷题复盘系统</title>
+      <link>https://blog.xiaqiyi77.club/blog/my-wrong-answer-notebook/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/my-wrong-answer-notebook/</guid>
+      <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
+      <category>学习</category>
+      <description>刷了 100 道题还是在同一个坑里摔倒后，我给自己设计了一套错题复盘流程。比刷题数量重要得多。</description>
+    </item>
+    <item>
+      <title>从 C++ 到前端：我为什么开始学做网页</title>
+      <link>https://blog.xiaqiyi77.club/blog/why-i-started-learning-frontend/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/why-i-started-learning-frontend/</guid>
+      <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
+      <description>C++ 写出来的程序只有自己能看，网页发给谁都能打开。就冲这一点，我决定课余自学前端。</description>
+    </item>
+    <item>
+      <title>看大佬代码的正确姿势：我的三步偷师法</title>
+      <link>https://blog.xiaqiyi77.club/blog/how-i-read-code-now/</link>
+      <guid isPermaLink="true">https://blog.xiaqiyi77.club/blog/how-i-read-code-now/</guid>
+      <pubDate>Thu, 18 Jun 2026 00:00:00 GMT</pubDate>
+      <category>学习</category>
+      <description>刷题之余我开始读开源代码。从「一行行硬啃」到「三步偷师」，效率翻了不止一倍。</description>
+    </item>
+  </channel>
+</rss>
