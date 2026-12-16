@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07090c" />
+    <meta
+      name="description"
+      content="77 的个人博客 — 一个学生的编程学习记录：C++、前端，和一些自己做的小工具。"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="77 · 个人博客" />
+    <meta property="og:description" content="77 的个人博客 — 一个学生的编程学习记录：C++、前端，和一些自己做的小工具。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://blog.xiaqiyi77.club/" />
+    <link rel="icon" type="image/svg+xml" href="./public/snowflake.svg" />
+    <link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+    <!-- One document serves every "#/..." route, so the only URL a crawler
+         sees here is "/". Articles have their own prerendered pages under
+         /blog/<slug>/ and those carry their own canonical. -->
+    <link rel="canonical" href="https://blog.xiaqiyi77.club/" />
+    <!-- Only the 900 face is preloaded: it sets the hero headline, which is the
+         first thing painted. The 400 face is used by blockquotes and the
+         related-posts titles, all of which sit below the fold, so preloading it
+         would cost 127 KB on the home page to save a swap nobody sees. -->
+    <link
+      rel="preload"
+      href="./fonts/noto-serif-sc-900.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./src/style.css?v=f9261306" />
+    <link rel="stylesheet" href="./src/blog.css?v=7eb4762e" />
+    <title>77 · 个人博客</title>
+  </head>
+  <body data-route="home">
+    <a class="skip-link" href="#view">跳到正文</a>
+
+    <header id="site-nav">
+      <a class="brand" href="#/" aria-label="回到首页">
+        <span class="brand-name">77<span class="brand-dot" aria-hidden="true">.</span></span>
+        <span class="brand-sub">Notes &amp; Works</span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="主导航">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a class="nav-link" data-nav="home" href="#/">首页</a>
+        <a class="nav-link" data-nav="blog" href="#/blog">文章</a>
+        <a class="nav-link" data-nav="projects" href="#/projects">作品集</a>
+        <a class="nav-link" data-nav="about" href="#/about">关于我</a>
+      </nav>
+
+      <span class="nav-meta">Est. 2026</span>
+    </header>
+
+    <main id="world" aria-label="背景是一只缓慢转动的水晶球：拖动可以环视，双击球体扬雪。">
+      <canvas id="scene" tabindex="0" aria-label="三维水晶球背景"></canvas>
+
+      <button id="winter-intro" type="button" aria-label="轻触开启水晶球" hidden>
+        <span class="intro-stack">
+          <span class="intro-kicker">个人博客</span>
+          <span class="intro-title">77</span>
+          <span class="intro-rule" aria-hidden="true"></span>
+          <span class="intro-hint">轻触，抹开玻璃上的霜</span>
+        </span>
+      </button>
+
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">Personal Blog · Est. 2026</p>
+          <h1 class="headline">
+            你好，我是 77。<br />
+            在这里，我<span class="type-wrap"
+              ><span id="typeword">写代码。</span><span class="caret" aria-hidden="true"></span
+            ></span>
+          </h1>
+          <p class="lead" id="hero-lead"></p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#/blog">开始阅读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn" href="#/about">认识一下我</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="winter-controls">
+        <div id="winter-weather" hidden>
+          <button
+            class="winter-control weather-trigger"
+            type="button"
+            aria-label="天气模式，当前轻雪"
+            aria-controls="winter-weather-options"
+            aria-expanded="false"
+          >
+            <span class="weather-current">轻雪</span><span class="weather-chevron" aria-hidden="true"></span>
+          </button>
+          <div id="winter-weather-options" role="group" aria-label="天气模式" hidden>
+            <button type="button" data-mode="light" aria-pressed="true">轻雪</button>
+            <button type="button" data-mode="heavy" aria-pressed="false">大雪</button>
+            <button type="button" data-mode="blizzard" aria-pressed="false">暴风雪</button>
+          </div>
+        </div>
+        <button id="winter-replay" class="winter-control" type="button" aria-label="再入雪夜，重看开场" hidden>
+          <span aria-hidden="true" class="replay-arrow">↺</span>再入雪夜
+        </button>
+      </div>
+
+    </main>
+
+    <div id="fallback" role="alert" hidden>
+      这个冬日小世界需要支持 WebGL 2 的浏览器。请启用硬件加速后重试，正文仍然可以在下面正常阅读。
+    </div>
+
+    <div id="view"></div>
+
+    <footer id="site-footer">
+      <span class="footer-name">77</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>手写页面，Three.js 水晶球</span>
+      <ul class="footer-links" id="footer-links"></ul>
+    </footer>
+
+    <!--
+      Two prebuilt classic bundles, both injected here rather than declared as
+      <script type="module">: classic scripts work from file:// too, and each
+      stamped URL keeps a deploy out of the browser cache. Run `npm run build`
+      after editing src/ — `npm test` fails if either stamp is stale.
+
+      site.js (router, posts, copy) is always loaded. scene.js is three.js plus
+      the WebGL globe and is fetched only when the home route is actually
+      entered, so a shared article link never downloads a 3D engine it has no
+      canvas for.
+    -->
+    <script>
+      (function () {
+        var SITE = './build/site.js?v=0350222e';
+        var SCENE = './build/scene.js?v=1466e588';
+        var sceneState = 'idle';
+        var root = document.documentElement;
+        // style.css paints the sub-page band from a still until this flips to
+        // 'loaded'; it is the one bit of state the two bundles share.
+        root.dataset.scene = sceneState;
+
+        function load(src, onload) {
+          var script = document.createElement('script');
+          script.src = src;
+          if (onload) script.addEventListener('load', onload, { once: true });
+          document.head.append(script);
+        }
+
+        function onHome() {
+          var route = location.hash.replace(/^#/, '').split('?')[0];
+          return route === '' || route === '/';
+        }
+
+        // index.html ships data-route="home" so the first paint of the landing
+        // page is correct. A deep link would then paint the tall home band and
+        // collapse it once site.js routes — a 0.45 layout shift. The route is a
+        // pure function of the hash, so resolve it here, synchronously, before
+        // anything is painted, and let the router agree with it later.
+        // Every sub-page route is listed here, not just the original three:
+        // archive, tag and category are sub-pages too, and an unlisted one
+        // would paint the 100vh home band first and then collapse it — the same
+        // 0.45 shift this function exists to prevent.
+        function routeId(hash) {
+          var path = hash.replace(/^#/, '').split('?')[0] || '/';
+          if (path === '/' || path === '') return 'home';
+          if (/^\/blog\/[\w-]+\/?$/.test(path)) return 'article';
+          var head = path.split('/')[1];
+          if (head === 'archive' || head === 'tag' || head === 'category') return head;
+          return head === 'blog' || head === 'projects' || head === 'about' ? head : null;
+        }
+
+        var initial = routeId(location.hash);
+        if (initial) document.body.dataset.route = initial;
+
+        function loadScene() {
+          if (sceneState !== 'idle') return;
+          sceneState = 'loading';
+          load(SCENE, function () {
+            sceneState = 'loaded';
+            root.dataset.scene = sceneState;
+          });
+        }
+
+        // Entering home from a sub-page boots the globe on demand; leaving it
+        // again is handled inside scene.js, which parks its render loop.
+        function route() {
+          if (onHome()) loadScene();
+        }
+
+        function boot() {
+          load(SITE);
+          route();
+        }
+
+        // An injected script is not deferred, so wait for the body to exist.
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', boot, { once: true });
+        } else {
+          boot();
+        }
+        addEventListener('hashchange', route);
+      })();
+    </script>
+  </body>
+</html>
