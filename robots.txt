@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Articles have real URLs under /blog/<slug>/ — those are what the sitemap
+# lists. The "#/" routes below them are the same documents to a crawler, so
+# there is nothing to disallow and the sitemap is the canonical index.
+Sitemap: https://blog.xiaqiyi77.club/sitemap.xml
