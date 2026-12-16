@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>从试错到 AlphaGo：强化学习的一条线 · 77</title>
+<meta name="description" content="机器只靠一个奖励数字，怎么就学会了下棋？从探索与利用的纠结，到 AlphaGo 第 37 手背后的思路。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/reinforcement-learning-to-alphago/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="从试错到 AlphaGo：强化学习的一条线 · 77" />
+<meta property="og:description" content="机器只靠一个奖励数字，怎么就学会了下棋？从探索与利用的纠结，到 AlphaGo 第 37 手背后的思路。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/reinforcement-learning-to-alphago/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-rl.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从试错到 AlphaGo：强化学习的一条线","datePublished":"2026-11-28","dateModified":"2026-11-28","description":"机器只靠一个奖励数字，怎么就学会了下棋？从探索与利用的纠结，到 AlphaGo 第 37 手背后的思路。","image":"https://blog.xiaqiyi77.club/photos/post-ai-rl.jpg","url":"https://blog.xiaqiyi77.club/blog/reinforcement-learning-to-alphago/","articleSection":"AI","keywords":"强化学习, AlphaGo, 博弈","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">从试错到 AlphaGo：强化学习的一条线</h1>
+    <div class="article-meta">
+      <time datetime="2026-11-28">2026 年 11 月 28 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a></li><li><a href="/#/tag/AlphaGo">AlphaGo</a></li><li><a href="/#/tag/%E5%8D%9A%E5%BC%88">博弈</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-rl-480.webp 480w, /photos/dist/post-ai-rl-800.webp 800w, /photos/dist/post-ai-rl-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-rl.jpg" alt="从试错到 AlphaGo：强化学习的一条线 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(44 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>你不需要别人给你讲规则，也能学会很多事：摸过一下烫手的杯子，下次就躲着点；把球踢进对方球门，比踢飞更让人高兴。强化学习要做的，就是把这种"试错、得到反馈、再调整做法"的古老过程，写成让计算机也能照做的算法。它不依赖一堆事先标好的标准答案，只依赖一个信号：刚才这一步，做得好还是不好。想先弄清楚"机器学习"这个更大的词在讲什么，可以看<a href="/blog/machine-learning-in-plain-words/">机器学习到底在学什么</a>。</p>
+      
+      <h2>智能体、环境、奖励：一个闭环</h2>
+      
+      <p>强化学习里只有四样东西。智能体（agent）是做出决定的一方，可以是一个下棋程序，也可以是一个在仓库里搬货的机器人。环境（environment）是它所在的世界。智能体先观察环境，选一个动作（action）做出去，环境就回给它一个奖励（reward）——一个数字，表示这一步有多好。智能体根据这个数字调整自己的策略（policy），也就是"什么情况下该做什么"的偏好。这四个要素连成一个环：观察、行动、拿到奖励、更新策略，再观察。机器就是在这个环里一遍遍地转，慢慢把策略磨好。</p>
+      
+      <h2>探索与利用：多臂老虎机的两难</h2>
+      
+      <p>理解强化学习的第一道坎，可以看一个更简单的模型：多臂老虎机。"老虎机"就是赌场里那种拉杆机器，英文叫 one-armed bandit；"多臂"是说面前摆着 N 台机器，每台的吐钱概率不一样，但你事先完全不知道。你手里只有有限次拉杆的机会，怎么分配才划算？</p>
+      
+      <p>这里藏着两个互相打架的目标。利用（exploitation），是拉你目前觉得最划算的那台，尽量多拿钱；探索（exploration），是偶尔去拉几台你不熟的机器，万一它们其实更赚钱呢。光利用会困在次优的选择里出不来，光探索又迟迟不肯兑现。真实的强化学习算法，几乎都在想办法平衡这两件事——比如用一个小概率随机乱试，其余时候选当前最优。</p>
+      
+      <h2>Q-learning：给动作估一个"价值"</h2>
+      
+      <p>棋盘那么大，怎么知道一步棋到底好不好？一个经典办法，是给每个"状态—动作"组合估一个价值，记作 Q。它回答的问题很直接：站在这个局面（state）下，做出这个动作，长期来看能攒多少分。算法不断用新到的奖励去修正这个估计，这叫 Q-learning。它最早由 Watkins 在 1989 年的博士论文里提出，后由 Watkins 与 Dayan 在 1992 年系统整理。更新规则可以写成一句话：</p>
+      
+      <pre class="code" data-lang="python"><code>q[state, action] = q[state, action] + alpha * (
+      reward + gamma * max(q[next_state]) - q[state, action]
+      )</code></pre>
+      
+      <p>其中 alpha 是学习率，控制每次改多少；gamma 是折扣因子，决定"未来的奖励"折算到现在值多少。等式右边那串的意思就是：我原本以为这一步值这么多，现在发现实际比这更好或更差，那就往实际的方向挪一点。</p>
+      
+      <h2>奖励设计的两个陷阱</h2>
+      
+      <p>强化学习最难的往往不是算法，而是"奖励给得对不对"。第一个陷阱是奖励错位：你奖励的是某个代理指标，结果机器学会了钻空子。经典例子是让扫地机器人"少看到垃圾"，它可能学会闭眼，或者把垃圾扫到地毯底下——指标达标了，活却没干好。第二个是稀疏奖励：很多任务要走到最后才知道输赢，比如下棋，一百步里只有最后一步给一个"赢了"或"输了"，中间全是零，智能体很难判断哪一步才是关键。常见的补救办法，是给中间过程设计一些辅助奖励，或者用"事后回放"把一次失败也拆出有用的片段。</p>
+      
+      <h2>AlphaGo 的第 37 手，与后来的一切</h2>
+      
+      <p>2016 年 3 月，AlphaGo 与李世石九段的五番棋下到第二盘，它落下一手让全场安静下来的棋：第 37 手，一记打在第五线的"肩冲"。当时的人类高手大多把它当成一手"下错了"的棋，因为它不符合传统的棋理；可正是这手看似过高的棋，把整盘棋引向了人类没预料到的方向。AlphaGo 背后的技术，是把用来评估局面的深度神经网络、用来向前推演的蒙特卡洛树搜索，以及自我对弈训练结合起来，相关论文《Mastering the game of Go with deep neural networks and tree search》发表在 2016 年的 Nature 上。</p>
+      
+      <p>两年后的 AlphaZero 更进一步，干脆连人类棋谱都不看了，只靠"自己跟自己下"从零学起，论文《Mastering the game of Go without human knowledge》发表于 2017 年。这背后是一个更干净的想法：只要规则和胜负判据定好了，智能体就能用海量自我对弈生成自己的训练数据，不再需要人类示例。</p>
+      
+      <p>这套"用反馈信号调模型"的思路，后来也被搬到了语言模型上，叫 RLHF（从人类反馈中强化学习）：先让人对模型的多个回答打分，再用这些分数去调模型，让它更贴合"人更喜欢哪种回答"。这个过程和前面讲的强化学习回路是同一套骨架，只是奖励来自人的偏好。语言模型本身怎么运转，可以看<a href="/blog/how-large-language-models-talk/">大语言模型是怎么聊起来的</a>。</p>
+      
+      <p>强化学习最强的地方，是它能解决"没有标准答案、只能靠试错"的问题；它最贵的代价是样本效率——在真实世界里，每一次试错都要真金白银地撞一次。机器人摔一下、无人车错一步，都可能是实打实的损失，所以今天很多系统会先在仿真环境里让智能体摔上几百万次，再小心翼翼地搬进现实。这些代价与取舍，牵涉到更广的<a href="/blog/ai-ethics-and-our-place/">人与 AI 如何相处</a>。一条从"试错"出发的线，最终通到了下棋、机器人控制，也通到了今天的语言模型。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-winters-and-springs/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">三次浪潮、两次寒冬：AI 七十年简史</span>
+      <span class="article-related-meta">2026 年 12 月 2 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/reinforcement-learning-to-alphago">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

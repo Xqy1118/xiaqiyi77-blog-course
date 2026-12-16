@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>从卷积到 ViT：机器是怎么看见世界的 · 77</title>
+<meta name="description" content="像素对机器只是一堆数字：卷积核用小窗口找边、层层拼出物体，ViT 则把图切成补丁当词喂给 Transformer。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/computer-vision-cnn-to-vit/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="从卷积到 ViT：机器是怎么看见世界的 · 77" />
+<meta property="og:description" content="像素对机器只是一堆数字：卷积核用小窗口找边、层层拼出物体，ViT 则把图切成补丁当词喂给 Transformer。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/computer-vision-cnn-to-vit/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-vision.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从卷积到 ViT：机器是怎么看见世界的","datePublished":"2026-11-21","dateModified":"2026-11-21","description":"像素对机器只是一堆数字：卷积核用小窗口找边、层层拼出物体，ViT 则把图切成补丁当词喂给 Transformer。","image":"https://blog.xiaqiyi77.club/photos/post-ai-vision.jpg","url":"https://blog.xiaqiyi77.club/blog/computer-vision-cnn-to-vit/","articleSection":"AI","keywords":"计算机视觉, CNN, Transformer","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">从卷积到 ViT：机器是怎么看见世界的</h1>
+    <div class="article-meta">
+      <time datetime="2026-11-21">2026 年 11 月 21 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a></li><li><a href="/#/tag/CNN">CNN</a></li><li><a href="/#/tag/Transformer">Transformer</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-vision-480.webp 480w, /photos/dist/post-ai-vision-800.webp 800w, /photos/dist/post-ai-vision-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-vision.jpg" alt="从卷积到 ViT：机器是怎么看见世界的 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(176 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>打开手机相册，点开一张照片，机器立刻能告诉你里面有只猫。这个动作对你来说不费力气，可对计算机来说，一张照片在它眼里不过是一大堆数字——一个像素一个数，一张 224×224 的彩色图，就是 224 乘 224 再乘 3，一共十五万多个数字，整整齐齐排在那儿，里面没有猫，也没有任何形状。</p>
+      <p>机器是怎么从这堆数字里看出猫的？这篇文章从最经典的卷积神经网络（CNN）讲起，再说到近几年流行起来的 ViT。</p>
+      <h2>像素只是一堆数字</h2>
+      <p>照片放大到一定程度，会变成一个个小方格，这就是像素。灰度图里，每个像素是一个 0 到 255 的数字，0 是纯黑，255 是纯白；彩色图则用红、绿、蓝三个数字描述一个点。所谓识别图片，本质上就是让程序吃进这些数字、再吐出一个判断。</p>
+      <p>问题在于，单看一个像素的数字，你什么也得不到：一个 127 既可能是猫毛，也可能是阴影，还可能是桌角。真正有用的信息，藏在像素之间的关系里——哪些点连起来是一条边，哪些边围起来是一个轮廓。于是关键问题变成：怎么让程序自动发现这些关系。</p>
+      <h2>卷积核：一个滑动的小窗口</h2>
+      <p>答案是一个叫 <strong>卷积核</strong> 的小工具。想象一个 3×3 的小方框，里面装着 9 个数字，它从图片左上角开始，一格一格往右、往下滑动。每停在一个位置，就把方框里的 9 个数字，和它盖住的 9 个像素对应相乘再相加，得到一个结果，写进新的图里。滑完整张图，就得到一张处理过的新图。</p>
+      <p>小方框里的 9 个数字不同，它找的东西就不同。举个例子，如果这 9 个数字左边一列是 -1、中间是 0、右边是 1，那它遇到左暗右亮的竖直边界时，输出会特别大——这就是一个找竖边的卷积核。换一组数字，它就能找横边、斜边、色块。这些数字一开始是随机的，训练的过程，就是让机器自己学会该用什么数字去找什么。</p>
+      <pre class="code" data-lang="python"><code># 一个"找竖边"的 3×3 卷积核（示意）
+      vertical_edge = [
+      [-1, 0, 1],
+      [-1, 0, 1],
+      [-1, 0, 1],
+      ]
+      # 把它在图片上滑动，每停一次算一个加权和</code></pre>
+      <h2>池化与层级特征：从边缘到物体</h2>
+      <p>只找边缘还不够。真正厉害的地方，在于把这些卷积核一层一层堆起来。第一层可能只学会找边和角，第二层把边角组合成更复杂的形状——圆弧、拐角、某块纹理，第三层再组合成眼睛、耳朵这样的部件，到最后一层，网络已经能拼出这是一张猫脸。这个从边缘到部件再到物体的递进，是 CNN 最核心的直觉。</p>
+      <p>中间还夹着一道叫 <strong>池化</strong> 的工序：它在每个小区域里只保留最大值（或平均值），把图一点点缩小。这样做有两个好处，一是计算量降下来，二是让网络对物体的小幅位移不那么敏感——猫往旁边挪了两格，池化之后位置信息被抹平了一点，判断依然成立。随着层级加深，每一层神经元看得到的原图范围也越来越大，这个范围叫 <strong>感受野</strong>，就像从凑近看纹路，到退后看全貌。</p>
+      <h2>CNN 的归纳偏置</h2>
+      <p>CNN 之所以好用，靠的是一条关于图像的先验假设：<strong>局部性</strong> 和 <strong>平移不变性</strong>。局部性是说，判断一个像素是不是边，只看它周围一小圈就够了，不需要看整个画面；平移不变性是说，猫在左上角还是右下角，都不影响它是猫。卷积核天生就满足这两条，所以它用很少的参数就能学到很稳的规律。这种把人类对图像的理解提前塞进结构里的设计，叫 <strong>归纳偏置</strong>。</p>
+      <p>但这也成了它的局限：卷积核的窗口就那么大，离得很远的两块信息，得靠很多层才能碰头，长距离的关系它学起来费力。这正好给后来的 Transformer 留了机会。</p>
+      <h2>ViT：把图片切成补丁，喂给 Transformer</h2>
+      <p>Transformer 本来是为处理文字发明的，擅长让任意两个位置直接建立联系，靠着<a href="/blog/attention-is-all-you-need/">注意力机制</a>大放异彩。2020 年，Google 的研究者提出 ViT（Vision Transformer），思路朴素得有点粗暴：把一张图切成一个个 16×16 的小方块，每个方块展平成一串数字，当作一个词（token），像喂句子一样喂给 Transformer。图片就这样被当成了一串 token 序列。</p>
+      <p>ViT 的代价是，它不再天生带着局部性、平移不变性这些先验，一切关系都要靠海量数据自己学出来。所以它通常要在超大规模数据上预训练，才能超过 CNN；数据一少，CNN 反而更稳。这也解释了为什么 ViT 是后起之秀，而不是全面取代——两种结构各有所长。</p>
+      <p>顺带说一句任务分工：前面讲的都是整张图是什么，这叫图像分类。还有两个近亲任务——<strong>目标检测</strong> 是回答哪里有什么东西，要在图上画框、标出每只猫的位置；<strong>图像分割</strong> 则要把猫和背景逐像素地分开。它们共用同一套看的底层能力，只是问的问题不同。而这一切的起点，可以回到<a href="/blog/deep-learning-takeoff-2012/">2012 年那场 ImageNet 比赛</a>，正是它让 CNN 从冷板凳上站了起来。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/attention-is-all-you-need/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">一篇论文改写了 NLP：注意力机制是什么</span>
+      <span class="article-related-meta">2026 年 11 月 24 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/computer-vision-cnn-to-vit">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

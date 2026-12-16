@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>从 C++ 到前端：我为什么开始学做网页 · 77</title>
+<meta name="description" content="C++ 写出来的程序只有自己能看，网页发给谁都能打开。就冲这一点，我决定课余自学前端。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/why-i-started-learning-frontend/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="从 C++ 到前端：我为什么开始学做网页 · 77" />
+<meta property="og:description" content="C++ 写出来的程序只有自己能看，网页发给谁都能打开。就冲这一点，我决定课余自学前端。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/why-i-started-learning-frontend/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-rebuild.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 C++ 到前端：我为什么开始学做网页","datePublished":"2026-08-12","dateModified":"2026-08-12","description":"C++ 写出来的程序只有自己能看，网页发给谁都能打开。就冲这一点，我决定课余自学前端。","image":"https://blog.xiaqiyi77.club/photos/post-rebuild.jpg","url":"https://blog.xiaqiyi77.club/blog/why-i-started-learning-frontend/","articleSection":"随笔","keywords":"前端, 编程路, 自学","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/%E9%9A%8F%E7%AC%94">随笔</a>
+    <h1 class="article-title">从 C++ 到前端：我为什么开始学做网页</h1>
+    <div class="article-meta">
+      <time datetime="2026-08-12">2026 年 8 月 12 日</time>
+      <span class="card-sep">·</span>
+      <span>6 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E5%89%8D%E7%AB%AF">前端</a></li><li><a href="/#/tag/%E7%BC%96%E7%A8%8B%E8%B7%AF">编程路</a></li><li><a href="/#/tag/%E8%87%AA%E5%AD%A6">自学</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-rebuild-480.webp 480w, /photos/dist/post-rebuild-800.webp 800w, /photos/dist/post-rebuild-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-rebuild.jpg" alt="从 C++ 到前端：我为什么开始学做网页 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(250 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>学了两年 C++，作品有一堆：贪吃蛇、成绩管理系统、自动出题机。但它们有个共同的问题——<strong>想给别人展示，得先教对方装编译器</strong>。</p>
+              <h2>转折点是一次「分享失败」</h2>
+              <p>把贪吃蛇发给同学，对方回我：「exe 文件？我手机打不开。」那一刻我意识到：能跑在自己电脑上 ≠ 能被别人用起来。网页不一样，发个链接就行。</p>
+              <h2>前端和 C++ 的思维差异</h2>
+              <ul><li>C++ 关心「内存里发生了什么」，前端关心「用户看到了什么」。</li><li>C++ 报错在编译期，前端的坑在运行时和各种浏览器里。</li><li>C++ 的成果是算法通过了，前端的成果是别人用得爽。</li></ul>
+              <p>没有谁高谁低，是两种不同的快乐。算法通过的瞬间很爽，但室友用着我做的小网页说「还挺好用」，是另一种爽。</p>
+              <h2>这个博客就是证据</h2>
+              <p>你现在看到的这个博客，就是我学前端几个月后的作品。黑色系、杂志风、有深色模式——从第一行 <code>printf</code> 到这里，路比想象的长，也比想象的有意思。而撑起这一切的最早那批代码，是<a href="/blog/snake-game-in-cpp/">贪吃蛇</a>教我的数据结构和循环。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/my-first-cpp-program/">
+      <span class="article-related-cat">随笔</span>
+      <span class="article-related-name">我的第一个 C++ 程序：一个会出题的黑窗口</span>
+      <span class="article-related-meta">2026 年 11 月 10 日 · 5 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/why-i-started-learning-frontend">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

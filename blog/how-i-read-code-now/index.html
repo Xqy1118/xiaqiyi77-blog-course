@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>看大佬代码的正确姿势：我的三步偷师法 · 77</title>
+<meta name="description" content="刷题之余我开始读开源代码。从「一行行硬啃」到「三步偷师」，效率翻了不止一倍。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/how-i-read-code-now/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="看大佬代码的正确姿势：我的三步偷师法 · 77" />
+<meta property="og:description" content="刷题之余我开始读开源代码。从「一行行硬啃」到「三步偷师」，效率翻了不止一倍。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/how-i-read-code-now/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ts.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"看大佬代码的正确姿势：我的三步偷师法","datePublished":"2026-06-18","dateModified":"2026-06-18","description":"刷题之余我开始读开源代码。从「一行行硬啃」到「三步偷师」，效率翻了不止一倍。","image":"https://blog.xiaqiyi77.club/photos/post-ts.jpg","url":"https://blog.xiaqiyi77.club/blog/how-i-read-code-now/","articleSection":"学习","keywords":"源码, 笔记, 学习方法","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/%E5%AD%A6%E4%B9%A0">学习</a>
+    <h1 class="article-title">看大佬代码的正确姿势：我的三步偷师法</h1>
+    <div class="article-meta">
+      <time datetime="2026-06-18">2026 年 6 月 18 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E6%BA%90%E7%A0%81">源码</a></li><li><a href="/#/tag/%E7%AC%94%E8%AE%B0">笔记</a></li><li><a href="/#/tag/%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95">学习方法</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ts-480.webp 480w, /photos/dist/post-ts-800.webp 800w, /photos/dist/post-ts-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ts.jpg" alt="看大佬代码的正确姿势：我的三步偷师法 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(280 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>老师总说「多读优秀代码」。但没人告诉我怎么读——第一次打开一个开源项目，几千个文件，我从第一个文件第一行开始看，十分钟后就放弃了。</p>
+              <h2>第一步：先看它怎么用</h2>
+              <p>不看实现，先看示例和文档，把它当黑盒用起来。<strong>知道它「能干什么」，再看它「怎么干的」，才不会迷路。</strong></p>
+              <h2>第二步：带着问题找答案</h2>
+              <p>给自己提一个具体问题，比如「它是怎么处理输入错误的？」然后只追这一条线。目标明确，代码量再大也不怕。</p>
+              <pre class="code" data-lang="text"><code># 我的偷师笔记格式
+      问题：这个库的输入校验在哪一层做的？
+      线索：入口函数 → validate() → schema 定义
+      偷到的招：把校验集中在一处，而不是散在每个函数里</code></pre>
+              <h2>第三步：抄一遍，改一点</h2>
+              <p>看到好的写法，在自己的项目里模仿一遍，再做点小改动。能改得动，才算偷到手。</p>
+              <blockquote>读代码不是朝圣，是偷师。带着麻袋去，别带着香烛去。</blockquote>
+              <p>这套「先找一个具体问题」的办法，最早是在整理<a href="/blog/my-wrong-answer-notebook/">错题本</a>时练出来的——两者都是把大问题切成一条能追的线。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/my-wrong-answer-notebook/">
+      <span class="article-related-cat">学习</span>
+      <span class="article-related-name">错题本 2.0：我的刷题复盘系统</span>
+      <span class="article-related-meta">2026 年 9 月 5 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/how-i-read-code-now">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

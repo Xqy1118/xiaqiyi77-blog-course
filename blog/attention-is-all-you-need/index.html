@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>一篇论文改写了 NLP：注意力机制是什么 · 77</title>
+<meta name="description" content="循环神经网络读句子只能逐字前进，记不住远处，也没法并行。2017 年一篇论文用注意力让词彼此对视，彻底改写了自然语言处理。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/attention-is-all-you-need/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="一篇论文改写了 NLP：注意力机制是什么 · 77" />
+<meta property="og:description" content="循环神经网络读句子只能逐字前进，记不住远处，也没法并行。2017 年一篇论文用注意力让词彼此对视，彻底改写了自然语言处理。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/attention-is-all-you-need/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-transformer.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一篇论文改写了 NLP：注意力机制是什么","datePublished":"2026-11-24","dateModified":"2026-11-24","description":"循环神经网络读句子只能逐字前进，记不住远处，也没法并行。2017 年一篇论文用注意力让词彼此对视，彻底改写了自然语言处理。","image":"https://blog.xiaqiyi77.club/photos/post-ai-transformer.jpg","url":"https://blog.xiaqiyi77.club/blog/attention-is-all-you-need/","articleSection":"AI","keywords":"Transformer, 注意力机制, NLP","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">一篇论文改写了 NLP：注意力机制是什么</h1>
+    <div class="article-meta">
+      <time datetime="2026-11-24">2026 年 11 月 24 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/Transformer">Transformer</a></li><li><a href="/#/tag/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6">注意力机制</a></li><li><a href="/#/tag/NLP">NLP</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-transformer-480.webp 480w, /photos/dist/post-ai-transformer-800.webp 800w, /photos/dist/post-ai-transformer-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-transformer.jpg" alt="一篇论文改写了 NLP：注意力机制是什么 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(226 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>2017 年，谷歌的八位研究者发了一篇论文《Attention Is All You Need》，标题直译是「注意力就是你所需要的一切」。这篇论文提出了一种叫 Transformer 的模型，此后几乎每一个大语言模型都长成它的样子。要理解它，得先看它解决了什么老问题。</p>
+      <h2>逐词阅读的代价</h2>
+      <p>Transformer 出现之前，处理句子的主力是循环神经网络（RNN，一种把输入按顺序一个接一个吃进去的网络）。它像一个读竖排古文的人，只能顺着字往下念，每读一个字，都要把前面念过的内容记在心里，再决定下一个字怎么处理。</p>
+      <p>这么读有两个毛病。第一是<strong>长距离依赖</strong>：句子读到第十几个字时，开头的信息已经被「稀释」得差不多。比如「我把昨天从图书馆借来的那本蓝色封皮的书还给了它」，读到句尾的「它」，模型很难想起这个「它」指的是「书」。第二是<strong>没法并行</strong>：必须等前一个字处理完才能处理后一个字，就算电脑有几千个处理器，也只能排队干等。</p>
+      <h2>一句话里的「它」指谁</h2>
+      <p>自注意力（self-attention）换个思路：不按顺序读，而是让一句话里<strong>每个词都和所有词同时对视</strong>，自己判断该关注谁。</p>
+      <p>还是拿「它」举例。模型要弄清「它」指谁，会做三件事，分别对应三个名字：</p>
+      <ul>
+      <li><strong>查询 Query（Q）</strong>：相当于「它」发出一个问题——「我在找哪个东西？」</li>
+      <li><strong>键 Key（K）</strong>：句子里每个词都贴一张标签，写着「我是谁、我是什么」。</li>
+      <li><strong>值 Value（V）</strong>：每个词本身携带的实际信息，是最后真正会被取走的内容。</li>
+      </ul>
+      <p>计算时，「它」这个查询会去和每个词的键比相似度，比出的分数越高，说明越相关。最后按分数加权，把各个词的值汇总起来。对「它」来说，「书」和「还」的键会拿到高分，于是「它」的含义就被「书」的信息填满了。这就是注意力的核心：<strong>查询去问，键来应，值被取走</strong>。</p>
+      <h2>多头注意力：一群小专家</h2>
+      <p>只算一遍还不够。一个词可能同时有多层含义：既在看语法上的搭配，又在看语义上的指代，还在看情感色彩。多头注意力（multi-head attention）就是把上面的「查询—键—值」同时做很多组，每组关注一个侧面，最后把结果拼在一起。你可以把它想成一群小专家分头看同一句话，各写各的意见，再开个小会汇总。比如翻译「他在银行工作，看的是银行流水」时，有的头负责看「他」和「工作」的搭配，有的头负责把「银行」和「流水」捆在一起。</p>
+      <h2>位置编码与训练的稳定</h2>
+      <p>自注意力让词同时对视，却丢了一样东西——<strong>顺序</strong>。「我爱你」和「你爱我」在它眼里字都一样，只是排列不同。为了让模型知道谁在前谁在后，Transformer 会在输入里加上<strong>位置编码</strong>：给每个位置贴一个独特的、代表「第几个字」的编号，和词的原始信息混在一起。最初版本用的是正弦、余弦这样的三角函数算出的编号，不同位置得到的波形不同，模型据此就能分辨出先后。</p>
+      <p>另外，网络越深越容易训练不下去。Transformer 用了两个老技巧稳住它：<strong>残差连接</strong>（让信息走一条捷径，不被中间层卡死）和<strong>层归一化</strong>（把每层的数值拉回正常范围，避免越算越大或越小）。这两样都不新，但和注意力一配合，就成了能堆几百层的稳定结构。</p>
+      <h2>可并行，才是赢的关键</h2>
+      <p>回到开头那个「没法并行」的问题。RNN 读句子像走一条单行线，只能一个字一个字来；自注意力里，每个词的查询、键、值可以<strong>同时算</strong>，因为它们不依赖前一个词的结果。这意味着整句话可以在显卡上一起处理，训练速度直接上了一个台阶。同一时间能处理的词，从 RNN 的「一次一个」变成「一次一整句」，大型模型的训练时间从以「周」计缩短到以「天」甚至「小时」计。</p>
+      <p>后来的故事大家多少都听过：这篇论文催生了 BERT、GPT 这一系列模型。想接着看这些模型怎么开口说话，可以读<a href="/blog/how-large-language-models-talk/">大语言模型是怎么说话的</a>；而「如何让网络根据误差调整自己」，在<a href="/blog/backprop-gradient-descent/">反向传播与梯度下降</a>里有更细的拆解。</p>
+      <p>一句话总结：Transformer 让词彼此对视，用查询、键、值把注意力算清楚，再用并行把速度提上去，这就是它改写自然语言处理的全部秘密。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/computer-vision-cnn-to-vit/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">从卷积到 ViT：机器是怎么看见世界的</span>
+      <span class="article-related-meta">2026 年 11 月 21 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/attention-is-all-you-need">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

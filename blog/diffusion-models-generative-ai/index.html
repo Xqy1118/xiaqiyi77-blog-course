@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>从 GAN 到扩散模型：AI 是怎么画画的 · 77</title>
+<meta name="description" content="AI 怎么凭空画出一张图？从 GAN 的对抗博弈、VAE 的压缩重建，到扩散模型先加噪再擦出来的两半，一次讲清。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/diffusion-models-generative-ai/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="从 GAN 到扩散模型：AI 是怎么画画的 · 77" />
+<meta property="og:description" content="AI 怎么凭空画出一张图？从 GAN 的对抗博弈、VAE 的压缩重建，到扩散模型先加噪再擦出来的两半，一次讲清。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/diffusion-models-generative-ai/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-diffusion.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 GAN 到扩散模型：AI 是怎么画画的","datePublished":"2026-11-30","dateModified":"2026-11-30","description":"AI 怎么凭空画出一张图？从 GAN 的对抗博弈、VAE 的压缩重建，到扩散模型先加噪再擦出来的两半，一次讲清。","image":"https://blog.xiaqiyi77.club/photos/post-ai-diffusion.jpg","url":"https://blog.xiaqiyi77.club/blog/diffusion-models-generative-ai/","articleSection":"AI","keywords":"生成式AI, 扩散模型, GAN","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">从 GAN 到扩散模型：AI 是怎么画画的</h1>
+    <div class="article-meta">
+      <time datetime="2026-11-30">2026 年 11 月 30 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E7%94%9F%E6%88%90%E5%BC%8FAI">生成式AI</a></li><li><a href="/#/tag/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B">扩散模型</a></li><li><a href="/#/tag/GAN">GAN</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-diffusion-480.webp 480w, /photos/dist/post-ai-diffusion-800.webp 800w, /photos/dist/post-ai-diffusion-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-diffusion.jpg" alt="从 GAN 到扩散模型：AI 是怎么画画的 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(288 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>你给一句"一只戴着宇航员头盔的柴犬"，几秒钟后屏幕上就出现一张像模像样的图。这类"生成式 AI"的底层，是所谓生成模型：它不是把训练图片记住再拼贴，而是学会图片背后那条看不见的规律，然后照着规律采样出新样本。打个比方，普通分类模型只回答"这张图是猫还是狗"，生成模型要回答的是"猫这个类别长什么样才算合理"，于是它能自己画出一只从没见过的猫。</p>
+      
+      <h2>GAN：让两个网络互相较劲</h2>
+      
+      <p>2014 年，Ian Goodfellow 等人提出生成对抗网络，英文缩写 GAN，论文叫《Generative Adversarial Nets》。它的想法很直白：摆两台网络对打。生成器负责造假——从一串随机噪声里画图，一开始画得像乱码；判别器负责打假——判断一张图是真的还是生成的。生成器想骗过判别器，判别器想不被骗，两边像造假者和鉴宝师一样互相逼迫、一起进步。这个设计很漂亮，但训练起来出了名的难：两边步调稍不一致，就陷入"生成器只会重复产出小撮样本"的模式坍塌，或者训练在震荡中迟迟不收敛。</p>
+      
+      <h2>VAE：先压缩，再重建</h2>
+      
+      <p>另一条更早的思路来自变分自编码器（VAE，variational autoencoder）。它把生成拆成两步：先把一张图压成一个很短的"编码"，再从这个编码重建出原来的图。关键是中间那层不是随便一个数字，而是一个概率分布——编码器输出的是一组"均值加方差"，所以每次采样出来的编码都略有不同，重建出的图也因此各不相同。VAE 生成的图通常偏模糊，但它给"让隐变量有结构、能平滑地采样"这件事开了路，是后面许多方法的铺路石。</p>
+      
+      <h2>扩散模型：先加噪，再擦出来</h2>
+      
+      <p>扩散模型用的是完全不同的直觉。想象你手上有张清晰的照片，然后一遍遍往上面加越来越强的噪点，直到它变成一片什么都看不出的雪花屏；这是"前向"过程，方向确定、很好算。真正难的是反过来：给一张雪花屏，能不能一步步把它"擦"回成清晰的照片？扩散模型训练一个神经网络，专门学习"给定当前这张带噪的图，怎么去掉一点点噪声"，这就是"反向"去噪。训练时它见过海量"从清晰到雪花屏"的中间状态，所以学会了擦除；推理时从纯噪声出发，反复调用这个网络几十步，图就一点点浮现出来——很像在雪花屏里把一张原本就在那儿的图擦出来。前向加噪的一步可以写成这样：</p>
+      
+      <pre class="code" data-lang="python"><code>x_t = sqrt(alpha_t) * x_0 + sqrt(1 - alpha_t) * noise</code></pre>
+      
+      <p>其中 x_0 是原图，noise 是随机噪声，alpha_t 随步数变大而变小，于是噪声的比例一步步上升。</p>
+      
+      <p>为什么不能一步就擦干净？因为从纯噪声到清晰照片的距离太远，网络一次算不准该往哪个方向走。拆成几十步，每步只前进一点点，再配合"当前这步的噪声强度"这个信息，网络就稳得多。这有点像蒙着眼睛给一张画补色，与其一次把整张图都涂完，不如每次只补一小块，边看边改。</p>
+      
+      <h2>潜空间扩散与"照着文字画"</h2>
+      
+      <p>直接在像素上做去噪非常费算力，一张高清图有几百万个像素。所以主流做法是潜空间扩散（latent diffusion）：先有一个像 VAE 那样的编码器，把图压进一个小得多的"潜空间"里，扩散和去噪都发生在这个小空间，最后再解码回像素。这样省下一大截算力，也让这类模型能在普通显卡上跑。</p>
+      
+      <p>光会画还不够，还得会听指令。要让文字控制画面，需要一个能"读懂句子的编码器"，通常用 CLIP（OpenAI 提出的对比学习模型）把文字映射成一个语义向量，再通过交叉注意力（cross-attention）让这个语义信息在去噪的每一步都"注入"到图像里。交叉注意力来自 Transformer 架构，机制可看<a href="/blog/attention-is-all-you-need/">注意力机制是怎么一回事</a>；而 CLIP 本身建立在视觉 Transformer 上，脉络可参考<a href="/blog/computer-vision-cnn-to-vit/">从 CNN 到 ViT 的视觉之路</a>。于是"宇航员头盔的柴犬"里，"宇航员头盔"和"柴犬"两个概念能在正确的位置各就各位。</p>
+      
+      <p>扩散模型的产物在统计意义上更像训练数据的"平均脸"：它学的是大量图片共有的规律，也因此偶尔会把某个艺术家的风格学得太像。这引出一连串关于版权与署名的争论，这里只记一句：生成模型强在"从海量例子中提炼共性并重组"，它记住的不是某一张具体的图，而是一类图长什么样。这些争论只是更大的"人和 AI 如何相处"问题里的一小块，可另见<a href="/blog/ai-ethics-and-our-place/">AI 与我们自己的位置</a>。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-winters-and-springs/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">三次浪潮、两次寒冬：AI 七十年简史</span>
+      <span class="article-related-meta">2026 年 12 月 2 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/diffusion-models-generative-ai">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

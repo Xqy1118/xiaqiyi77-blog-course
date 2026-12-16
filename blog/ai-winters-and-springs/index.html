@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>三次浪潮、两次寒冬：AI 七十年简史 · 77</title>
+<meta name="description" content="从图灵之问到 2012 的转折，再到今天的大模型，AI 七十年其实只有一条规律：每次热潮，承诺都跑在能力前面。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/ai-winters-and-springs/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="三次浪潮、两次寒冬：AI 七十年简史 · 77" />
+<meta property="og:description" content="从图灵之问到 2012 的转折，再到今天的大模型，AI 七十年其实只有一条规律：每次热潮，承诺都跑在能力前面。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/ai-winters-and-springs/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-history.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"三次浪潮、两次寒冬：AI 七十年简史","datePublished":"2026-12-02","dateModified":"2026-12-02","description":"从图灵之问到 2012 的转折，再到今天的大模型，AI 七十年其实只有一条规律：每次热潮，承诺都跑在能力前面。","image":"https://blog.xiaqiyi77.club/photos/post-ai-history.jpg","url":"https://blog.xiaqiyi77.club/blog/ai-winters-and-springs/","articleSection":"AI","keywords":"AI史, 符号主义, 寒冬","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">三次浪潮、两次寒冬：AI 七十年简史</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-02">2026 年 12 月 2 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/AI%E5%8F%B2">AI史</a></li><li><a href="/#/tag/%E7%AC%A6%E5%8F%B7%E4%B8%BB%E4%B9%89">符号主义</a></li><li><a href="/#/tag/%E5%AF%92%E5%86%AC">寒冬</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-history-480.webp 480w, /photos/dist/post-ai-history-800.webp 800w, /photos/dist/post-ai-history-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-history.jpg" alt="三次浪潮、两次寒冬：AI 七十年简史 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(190 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>1950 年，英国数学家艾伦·图灵在一篇论文里问：机器能思考吗？他没有正面回答，而是提出"模仿游戏"，也就是后来的图灵测试——裁判隔着屏幕分不清对方是人还是机器，就该承认机器会思考。这篇论文没写任何程序，却给整个领域定了调：智能不是哲学口号，而是可以用实验逼近的目标。</p>
+      <h2>从图灵到达特茅斯：一个名字的诞生</h2>
+      <p>1956 年夏天，一群年轻研究者聚在达特茅斯学院开会，约翰·麦卡锡在提案里第一次使用"人工智能"（artificial intelligence）这个说法。他们乐观地认为，任何学习都能被精确描述，机器就能模拟它。今天回头看，这更像宣言而非计划，但它把方向定死了——智能从此成了可以拆解、可以编程的工程问题。</p>
+      <h2>符号主义：把知识写成规则</h2>
+      <p>此后二十年的主流叫"符号主义"。想法很朴素：人类知识可以写成一条条规则，机器照着推就行，比如"如果发烧且咳嗽，那么可能是感冒"。这个路线的代表作是专家系统：医生把诊断经验录进 MYCIN，化学家把分子结构写进 DENDRAL，找矿专家把判断逻辑装进 PROSPECTOR。它们在某些窄领域里像真正的行家，也让公众第一次相信 AI 能派上用场。</p>
+      <h2>两次寒冬：承诺跑在了能力前面</h2>
+      <p>热情很快撞上现实。1973 年，英国数学家詹姆斯·莱特希尔受政府委托写的报告指出，领域内许多承诺没有兑现，不少系统只能解决玩具问题，英国随即大幅削减经费，美国也收紧了投入。寒冬的根子不在批评本身，而在两件更实际的事：那时的计算机算力太弱，能喂给机器的数据也太少；符号系统还有个通病，规则一遇到没见过的例子就露馅。</p>
+      <p>到了 1980 年代，专家系统借着商业化和日本"第五代计算机"计划重新热闹起来。但新问题接踵而至：把专家经验变成规则，靠人一点点地"掏"和"填"，又慢又贵；规则越堆越多、互相打架，改一处牵动全身，维护成本高得吓人。1980 年代末，专门跑这类语言的 Lisp 机器市场崩盘，寒冬再次降临。</p>
+      <h2>转向与复兴：让数据说话</h2>
+      <p>两次碰壁让很多人换了思路：与其手写规则，不如从数据里学。1990 年代，统计学习成了主流，支持向量机（SVM）是明星——它先给样本找一条"分界线"，再挑让两边离得最远的那条，对没见过的数据更稳。真正的转折在 2012 年：一个叫 AlexNet 的神经网络在图像识别比赛 ImageNet 上，把错误率从上一年的约 26% 一下压到约 16%，靠的是更深的网络、更强的显卡和大量标注图片。关于这次翻身，我在<a href="/blog/deep-learning-takeoff-2012/">深度学习的 2012 起飞</a>里写过更细的过程。</p>
+      <h2>大模型时代，和一条贯穿七十年的教训</h2>
+      <p>最近的浪潮从 2017 年的 Transformer 架构一路铺过来。这种结构能并行处理整段文字，让模型第一次可以在海量文本上"读个够"，于是有了 2022 年底引爆话题的对话式大模型，把写代码、做翻译、整理资料这些事，降到了"用一句人话就能说清"的门槛。想了解背后的机制，可以看<a href="/blog/attention-is-all-you-need/">注意力是全部所需</a>；想弄明白它为什么"会说话"，<a href="/blog/how-large-language-models-talk/">大模型是怎么聊天的</a>讲得更细。</p>
+      <p>把七十年摊开看，规律其实只有一条：每次热潮，都是承诺先跑到了能力前面。图灵把问题问得够大，达特茅斯把目标定得够高，专家系统把话说得够满——随后每一次，算力和数据都追上来，把当年吹过的牛一点点变成现实，也戳破更早的泡沫。AI 没有真正死去，它只是在两次寒冬里等来了下一次拐点。</p>
+      <p>七十年的脉络，压缩成一张时间线是这样的：</p>
+      <ul>
+      <li>1950 年：图灵发表论文，提出模仿游戏</li>
+      <li>1956 年：达特茅斯会议，"人工智能"得名</li>
+      <li>1973 年：莱特希尔报告，第一次寒冬</li>
+      <li>1980 年代：专家系统商业化与第五代计算机计划</li>
+      <li>1990 年代：统计学习与支持向量机成为主流</li>
+      <li>2012 年：AlexNet 在 ImageNet 上大幅领先</li>
+      <li>2022 年：对话式大模型进入公众视野</li>
+      </ul>
+      <p>所谓"人工智能的春天"，从来不是某个算法的胜利，而是算力、数据和耐心终于追上了先前的承诺。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/deep-learning-takeoff-2012/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">2012 年那场比赛：深度学习为什么突然就赢了</span>
+      <span class="article-related-meta">2026 年 11 月 18 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/ai-winters-and-springs">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

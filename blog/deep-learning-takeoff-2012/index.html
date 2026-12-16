@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>2012 年那场比赛：深度学习为什么突然就赢了 · 77</title>
+<meta name="description" content="2012 年，一支叫 AlexNet 的神经网络在图像识别比赛上把错误率砍掉近一半，靠数据、算力和训练技巧同时到位。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/deep-learning-takeoff-2012/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="2012 年那场比赛：深度学习为什么突然就赢了 · 77" />
+<meta property="og:description" content="2012 年，一支叫 AlexNet 的神经网络在图像识别比赛上把错误率砍掉近一半，靠数据、算力和训练技巧同时到位。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/deep-learning-takeoff-2012/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-deeplearning.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2012 年那场比赛：深度学习为什么突然就赢了","datePublished":"2026-11-18","dateModified":"2026-11-18","description":"2012 年，一支叫 AlexNet 的神经网络在图像识别比赛上把错误率砍掉近一半，靠数据、算力和训练技巧同时到位。","image":"https://blog.xiaqiyi77.club/photos/post-ai-deeplearning.jpg","url":"https://blog.xiaqiyi77.club/blog/deep-learning-takeoff-2012/","articleSection":"AI","keywords":"深度学习, ImageNet, AI史","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">2012 年那场比赛：深度学习为什么突然就赢了</h1>
+    <div class="article-meta">
+      <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></li><li><a href="/#/tag/ImageNet">ImageNet</a></li><li><a href="/#/tag/AI%E5%8F%B2">AI史</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-deeplearning-480.webp 480w, /photos/dist/post-ai-deeplearning-800.webp 800w, /photos/dist/post-ai-deeplearning-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-deeplearning.jpg" alt="2012 年那场比赛：深度学习为什么突然就赢了 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(14 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>2012 年秋天，一场图像识别比赛的成绩单让整个计算机视觉圈子安静了几秒。这项比赛叫 ImageNet 大规模视觉识别挑战赛（ILSVRC），参赛程序要在一百多万张照片、上千个类别里，判断每张图里到底是什么东西。它最看重的一个指标叫 <strong>top-5 错误率</strong>：程序可以给出 5 个猜测，只要正确答案不在其中，这一张就算错。前两届冠军的这个数字一直卡在 25% 上下，一年才往前挪一两个点。</p>
+      <p>这一年，一支叫 AlexNet 的队伍直接把数字压到了 15.3%，比第二名好了将近 11 个百分点。让同行真正在意的不是数字本身，而是他们用的方法——那是一种几年前还被主流当成死胡同的神经网络。</p>
+      <h2>top-5 错误率是什么</h2>
+      <p>想象你在做一张有 1000 个选项的单选题。top-5 错误率的意思是：允许你交 5 个答案，只要正确选项不在其中，这题就算你错。对人类来说这很宽松——你不会把一只猫认成消防车，顶多把哈士奇和阿拉斯加搞混，而那俩本来就挨在彼此的 5 个候选里。对机器来说，这个指标曾经难如登天。</p>
+      <p>为什么用 top-5 而不是 top-1？因为一千个类别里，有大量长得很像的狗品种和鸟品种，连专家都要翻图鉴。用 5 个候选来衡量，更能看出程序是不是真的理解了画面，而不是靠运气蒙对。</p>
+      <h2>那之前的十年，大家靠手写特征</h2>
+      <p>在 AlexNet 出现之前，计算机视觉的主流做法叫手工设计特征。意思是：人类专家先把怎么描述一张图的规则写死，再交给一个简单的分类器去用。最有名的两个特征叫 SIFT 和 HOG——SIFT 负责找画面里稳定不变的关键点，HOG 负责数清物体边缘的方向分布，就像工程师亲手画了一份看图说明书。</p>
+      <p>这套办法管用了很多年，但它有个天花板：特征是人类定的，而人对猫长什么样的理解，很难用几十条规则说清楚。猫可以趴着、侧着、躲在窗帘后只露一只耳朵，规则一多就互相打架。于是那几年，ImageNet 上的进展一年只有一两个百分点，很多人开始怀疑这条路走不通。</p>
+      <h2>三件事同时到位</h2>
+      <p>深度学习不是 2012 年才发明的，它只是在那一年第一次凑齐了三个条件。第一是 <strong>数据</strong>：李飞飞团队在 2009 年发布的 ImageNet，把一千多万张图片归进两万多个类别，比赛用的是其中 1000 个类别、约 120 万张训练图——规模大到老算法消化不了，却正好喂得饱神经网络。第二是 <strong>算力</strong>：AlexNet 用两块 GPU 训练了五六天，把原本要算几个月的活儿压短到几天。GPU 本来是给游戏画面做并行计算的，拿来算神经网络的矩阵乘法，意外地快。第三是 <strong>训练技巧</strong>：ReLU 这个激活函数解决了深层网络梯度消失的老毛病，Dropout 随机关掉一部分神经元、强迫网络不能只依赖少数几条路，两者一起让八层网络第一次真正训练成功。</p>
+      <pre class="code" data-lang="python"><code># ReLU 与老式 sigmoid 的差别（示意）
+      def sigmoid(x):
+      return 1 / (1 + math.exp(-x))   # 大数时梯度接近 0，学不动
+      
+      def relu(x):
+      return max(0, x)                 # 正区间梯度恒为 1，学得快</code></pre>
+      <p>这三件事缺一不可：光有数据没算力，训练慢得等不起；光有算力没技巧，网络深了就训不动；光有技巧没数据，再好的模型也只能背题、不能推广。</p>
+      <h2>此后十年：跌破人类水平</h2>
+      <p>15.3% 只是一个开始。此后的比赛里，各家网络一个比一个深、一个比一个准，到 2015 年，顶尖模型的 top-5 错误率已经降到 3.57%，比人类标注员大约 5% 的水平还低。图像识别的及格线，就这样一次次被改写。</p>
+      <p>这一轮爆发也直接改变了行业：人脸解锁、相册自动分类、医生用来辅助看片的医学影像模型，背后的技术主干都能追到 2012 年那个 15.3%。想知道神经网络具体是怎么看图的话，可以接着看<a href="/blog/computer-vision-cnn-to-vit/">从卷积到 ViT</a>，那里讲了卷积核如何工作。</p>
+      <h2>赢了比赛，不等于解决了智能</h2>
+      <p>但这篇文章想提醒一件事：<strong>赢了 ImageNet，不代表机器真的看懂了世界。</strong>这些模型很擅长在训练见过的分布里做判断，一旦遇到没见过的情况，还是会犯很蠢的错——研究者曾在熊猫照片上贴一层肉眼几乎看不见的噪声，模型就一口咬定那是长臂猿。它们更像一张无比精确的统计对照表，而不是一个会推理的头脑。</p>
+      <p>理解这一点，比记住 15.3% 这个数字重要得多。神经网络当年是被主流判过死刑的，后来靠数据、算力和技巧翻了身——这段起死回生的历史，可以对照<a href="/blog/ai-winters-and-springs/">AI 的寒冬与春天</a>一起看。而它究竟会走向哪里，是另一个更大的问题。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/ai-winters-and-springs/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">三次浪潮、两次寒冬：AI 七十年简史</span>
+      <span class="article-related-meta">2026 年 12 月 2 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/backprop-gradient-descent/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">反向传播：神经网络是怎么学会东西的</span>
+      <span class="article-related-meta">2026 年 11 月 15 日 · 8 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/deep-learning-takeoff-2012">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

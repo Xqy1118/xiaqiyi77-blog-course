@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>用 C++ 写了个贪吃蛇，踩了五个坑 · 77</title>
+<meta name="description" content="学完数组和循环，我给自己布置了一个「期末项目」：控制台贪吃蛇。三百行代码，五个坑，写完爽了一星期。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/snake-game-in-cpp/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="用 C++ 写了个贪吃蛇，踩了五个坑 · 77" />
+<meta property="og:description" content="学完数组和循环，我给自己布置了一个「期末项目」：控制台贪吃蛇。三百行代码，五个坑，写完爽了一星期。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/snake-game-in-cpp/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-git.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用 C++ 写了个贪吃蛇，踩了五个坑","datePublished":"2026-09-30","dateModified":"2026-09-30","description":"学完数组和循环，我给自己布置了一个「期末项目」：控制台贪吃蛇。三百行代码，五个坑，写完爽了一星期。","image":"https://blog.xiaqiyi77.club/photos/post-git.jpg","url":"https://blog.xiaqiyi77.club/blog/snake-game-in-cpp/","articleSection":"C++","keywords":"C++, 项目, 游戏","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/C%2B%2B">C++</a>
+    <h1 class="article-title">用 C++ 写了个贪吃蛇，踩了五个坑</h1>
+    <div class="article-meta">
+      <time datetime="2026-09-30">2026 年 9 月 30 日</time>
+      <span class="card-sep">·</span>
+      <span>9 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/C%2B%2B">C++</a></li><li><a href="/#/tag/%E9%A1%B9%E7%9B%AE">项目</a></li><li><a href="/#/tag/%E6%B8%B8%E6%88%8F">游戏</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-git-480.webp 480w, /photos/dist/post-git-800.webp 800w, /photos/dist/post-git-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-git.jpg" alt="用 C++ 写了个贪吃蛇，踩了五个坑 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(150 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>学完数组那天，我觉得语法知识攒够了，缺一个「完整的东西」。挑来挑去，决定写控制台版贪吃蛇——不用图形库，字符就能画。</p>
+              <h2>踩坑记录</h2>
+              <ol><li><strong>蛇身表示</strong>：一开始用了一堆变量存每节坐标，写到第三节就崩溃了。改用队列存坐标，世界清净了。</li><li><strong>撞墙判定</strong>：把「超出边界」写成了「超出边界前一格」，蛇永远在墙外一格跳舞。调试两小时，改了一个等号。</li><li><strong>方向锁死</strong>：蛇正在往右走，玩家快速按「上+左」，蛇直接掉头撞死自己。解决办法：一帧内只接受一次转向。</li><li><strong>速度控制</strong>：<code>Sleep()</code> 固定时长太死板，改成「分数越高、间隔越短」，游戏突然有了难度曲线。</li><li><strong>清屏闪烁</strong>：每次重绘全屏闪得像迪厅。改成只擦除蛇尾、只画新蛇头，丝般顺滑。</li></ol>
+              <h2>数据结构的第一次实战</h2>
+              <pre class="code" data-lang="cpp"><code>struct Point { int x, y; };
+      
+      deque&lt;Point&gt; snake;        // 蛇身：队头是蛇头
+      
+      void move(int dx, int dy) {
+          Point head = snake.front();
+          snake.push_front({head.x + dx, head.y + dy});
+          if (!ateFood()) snake.pop_back();  // 没吃到就去掉尾巴
+      }</code></pre>
+              <p>课本上背了半天的「队列」，在贪吃蛇里自己就找上门了。<strong>知识用过的那一部分，才是真正学会的。</strong>写完它我才发现，光会写还不够——得让别人也能打开，这成了后来<a href="/blog/why-i-started-learning-frontend/">我跑去学前端</a>的直接原因。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/cpp-pointers-finally-click/">
+      <span class="article-related-cat">C++</span>
+      <span class="article-related-name">折磨了我一个月的指针，原来就一句话</span>
+      <span class="article-related-meta">2026 年 10 月 25 日 · 8 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/my-first-cpp-program/">
+      <span class="article-related-cat">随笔</span>
+      <span class="article-related-name">我的第一个 C++ 程序：一个会出题的黑窗口</span>
+      <span class="article-related-meta">2026 年 11 月 10 日 · 5 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/snake-game-in-cpp">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

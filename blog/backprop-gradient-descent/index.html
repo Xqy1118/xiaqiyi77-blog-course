@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>反向传播：神经网络是怎么学会东西的 · 77</title>
+<meta name="description" content="神经网络学会东西，靠的不是魔法，而是一套下山的方法：先算错多少，再判断往哪走、走多快，反复循环，参数就一点点变聪明。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/backprop-gradient-descent/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="反向传播：神经网络是怎么学会东西的 · 77" />
+<meta property="og:description" content="神经网络学会东西，靠的不是魔法，而是一套下山的方法：先算错多少，再判断往哪走、走多快，反复循环，参数就一点点变聪明。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/backprop-gradient-descent/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-backprop.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"反向传播：神经网络是怎么学会东西的","datePublished":"2026-11-15","dateModified":"2026-11-15","description":"神经网络学会东西，靠的不是魔法，而是一套下山的方法：先算错多少，再判断往哪走、走多快，反复循环，参数就一点点变聪明。","image":"https://blog.xiaqiyi77.club/photos/post-ai-backprop.jpg","url":"https://blog.xiaqiyi77.club/blog/backprop-gradient-descent/","articleSection":"AI","keywords":"神经网络, 深度学习, 梯度下降","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">反向传播：神经网络是怎么学会东西的</h1>
+    <div class="article-meta">
+      <time datetime="2026-11-15">2026 年 11 月 15 日</time>
+      <span class="card-sep">·</span>
+      <span>8 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">神经网络</a></li><li><a href="/#/tag/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></li><li><a href="/#/tag/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D">梯度下降</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-backprop-480.webp 480w, /photos/dist/post-ai-backprop-800.webp 800w, /photos/dist/post-ai-backprop-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-backprop.jpg" alt="反向传播：神经网络是怎么学会东西的 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(268 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>上一篇<a href="/blog/machine-learning-in-plain-words/">机器学习到底在学什么</a>里我们说了，学习就是在一堆可调参数上做文章，让损失函数尽量小。可"把损失调小"这四个字，落到神经网络的几百亿个参数上，到底是怎么做到的？答案是一个已经用了四十多年的算法：反向传播。它和"梯度下降"一起，构成了今天几乎所有神经网络学会东西的底层机制。</p>
+      
+      <h2>一个神经元在算什么</h2>
+      
+      <p>神经网络由一个个"神经元"组成，而一个神经元干的事，就是一道乘加题。它收到前面传来的几个数字 x1、x2、x3，每个数字乘上一个权重 w1、w2、w3，再加起来，最后加一个偏置 b：输出 = x1×w1 + x2×w2 + x3×w3 + b。算完通常再过一个"激活函数"，把结果压到某个范围里。所谓权重，就是我们上一篇说的参数。一层层神经元叠起来，就是一个能逼近各种复杂函数的网络——它的威力不在于单个神经元多聪明，而在于几十层、几百亿个参数一起协作。</p>
+      
+      <h2>损失函数：给"错多少"打个分</h2>
+      
+      <p>网络算出预测值后，怎么知道它错得有多离谱？靠损失函数。比如预测房价，预测 300 万、真实 320 万，损失就是 (300−320)² = 400；预测 310 万，损失就是 100。损失函数就是一张"错误成绩单"，数值越大越差。训练的目标很朴素：找到一组权重，让损失在所有训练数据上的平均值尽量小。</p>
+      
+      <h2>下山：梯度下降和学习率</h2>
+      
+      <p>现在想象你站在一座山里，四周是雾，你看不清全貌，只知道脚下这一步是往上还是往下。你的目标是走到山谷最低点。一个朴素有效的策略是：每一步都朝"当下最陡的下坡方向"迈一步，走一小步，重新判断方向，再迈一小步。这就是梯度下降（gradient descent）——梯度指向的方向，就是函数上升最快的方向，所以朝它的反方向走，就是往下。</p>
+      
+      <p>每一步迈多大，由一个叫学习率（learning rate）的数字决定。学习率太大，你一步跨过山谷，可能在山谷两边来回震荡，甚至越走越高；学习率太小，你得走几万步才到山脚，慢得受不了。工程上常见的是：先大后小，或者用一个叫 Adam 的算法自适应地调整每步大小。学习率是训练神经网络时最需要调的头号超参数。</p>
+      
+      <h2>反向传播：链式法则让计算变快</h2>
+      
+      <p>问题来了：网络有几百万个参数，每个参数该往哪个方向调、调多少？一个笨办法是逐个试：把某个参数加一点点，看损失变大还是变小。可是有几百万个参数，就得算几百万遍，完全不可行。</p>
+      
+      <p>反向传播（backpropagation）的高明之处，在于它用链式法则，把"每个参数该调多少"这件事，一次性地、从输出层往输入层反着算出来。网络是一层接一层算过去的，损失对每一层的依赖关系就像一条链，链式法则告诉你：末端的变化，可以拆成每一环的变化相乘。于是只需要两趟：先正向算一遍得到预测和损失，再反向算一遍得到每个参数的梯度，计算量只相当于多算了一遍正向，效率高得惊人。</p>
+      
+      <p>下面这段伪代码概括了整个过程，一共就四步：</p>
+      
+      <pre class="code" data-lang="python"><code>for step in range(1000):
+      pred = model(x)          # 正向：算预测
+      loss = (pred - y) ** 2   # 算损失
+      grad = backward(loss)    # 反向：算每个参数的梯度
+      for p in model.params:
+      p -= lr * grad[p]    # 沿反方向走一小步</code></pre>
+      
+      <p>真实训练就是把这四行反复循环几万甚至几百万次，参数就在这个循环里一点点变好。这套机制，正是 2012 年<a href="/blog/deep-learning-takeoff-2012/">深度学习起飞</a>之后被大规模验证的基础。</p>
+      
+      <h2>局部最优和鞍点：没想象中可怕</h2>
+      
+      <p>早年人们担心：用"只朝下坡走"的方法，会不会卡在一个小山谷（局部最优）里出不来，错过了真正的最低点？这个担心在理论上成立，但在实际的高维神经网络里，情况比想象中乐观。原因之一是参数太多了，空间维度成百上千万，一个点要成为"所有方向都比它高"的极小值几乎不可能。更常见的是鞍点（saddle point）：某些方向是下坡、某些方向是上坡，像马鞍一样。梯度下降会顺着有下坡的方向滑走，不会永远卡住。</p>
+      
+      <h2>mini-batch：靠一点点随机性更快</h2>
+      
+      <p>训练时还有一个看似矛盾的设计：不一次用全部数据算梯度，而是每次随机抽一小批（mini-batch），比如 32 个或 64 个样本，用这一小批来估计梯度方向。这样每步的方向都带点随机抖动，反而常常能"颠"过一些浅的坑，而且一批算起来快，几百万条数据也吃得下。</p>
+      
+      <p>最后把整条线索串起来：一个神经元做乘加，整个网络做预测；损失函数给错误打分；梯度下降决定"往哪走、走多大步"；反向传播用链式法则高效地算出每个参数的调整量；再配上 mini-batch 的随机性，让训练又快又稳。所谓神经网络"学会了东西"，本质上就是这套循环跑了几百万遍之后，参数终于落到了一个损失足够小的地方。这也是后来<a href="/blog/attention-is-all-you-need/">Transformer</a>等更复杂的网络得以训练成功的前提。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/deep-learning-takeoff-2012/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">2012 年那场比赛：深度学习为什么突然就赢了</span>
+      <span class="article-related-meta">2026 年 11 月 18 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/ai-ethics-and-our-place/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">当算法替我们做决定：AI 伦理的四个现场</span>
+      <span class="article-related-meta">2026 年 12 月 4 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/backprop-gradient-descent">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

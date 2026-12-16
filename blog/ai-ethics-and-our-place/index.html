@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>当算法替我们做决定：AI 伦理的四个现场 · 77</title>
+<meta name="description" content="招聘偏见、深度伪造、版权之争、责任归属——当算法替我们做决定，四个现场暴露了技术之外真正难解的问题。" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://blog.xiaqiyi77.club/blog/ai-ethics-and-our-place/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="当算法替我们做决定：AI 伦理的四个现场 · 77" />
+<meta property="og:description" content="招聘偏见、深度伪造、版权之争、责任归属——当算法替我们做决定，四个现场暴露了技术之外真正难解的问题。" />
+<meta property="og:url" content="https://blog.xiaqiyi77.club/blog/ai-ethics-and-our-place/" />
+<meta property="og:image" content="https://blog.xiaqiyi77.club/photos/post-ai-ethics.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/public/snowflake.svg" />
+<!-- Only the 900 face: it sets every heading on these pages, and the 400
+face would add 127 KB for blockquotes sitting below the fold. -->
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/style.css?v=f9261306" />
+<link rel="stylesheet" href="/src/blog.css?v=7eb4762e" />
+<link rel="alternate" type="application/rss+xml" title="77 · 文章" href="/feed.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"当算法替我们做决定：AI 伦理的四个现场","datePublished":"2026-12-04","dateModified":"2026-12-04","description":"招聘偏见、深度伪造、版权之争、责任归属——当算法替我们做决定，四个现场暴露了技术之外真正难解的问题。","image":"https://blog.xiaqiyi77.club/photos/post-ai-ethics.jpg","url":"https://blog.xiaqiyi77.club/blog/ai-ethics-and-our-place/","articleSection":"AI","keywords":"AI伦理, 算法偏见, 对齐","inLanguage":"zh-CN","author":{"@type":"Person","name":"77","url":"https://blog.xiaqiyi77.club/"},"publisher":{"@type":"Person","name":"77"}}</script>
+<style>
+  /* Only what a static page needs on top of the app's sheets: the fixed nav has
+     no #world band to sit above here, and the code blocks have no copy button.
+     The nav background is permanent rather than scroll-triggered because the
+     .is-scrolled class is added by app.js, which never loads on these pages —
+     without it the article text scrolls visibly through the header. */
+  body { padding-top: var(--nav-h); }
+  #site-nav {
+    background: rgba(7, 9, 12, 0.82);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+  .article { padding-top: clamp(2rem, 5vw, 3rem); }
+  .article-body pre.code::before { right: 1.2rem; }
+  .static-note {
+    max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 1rem;
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body data-route="article">
+<a class="skip-link" href="#main">跳到正文</a>
+<header id="site-nav">
+  <a class="brand" href="/"><span class="brand-name">77<span class="brand-dot">.</span></span><span class="brand-sub">Notes &amp; Works</span></a>
+  <nav class="nav" aria-label="主导航"><a class="nav-link" href="/">首页</a><a class="nav-link" href="/#/blog">文章</a><a class="nav-link" href="/#/projects">作品集</a><a class="nav-link" href="/#/about">关于</a></nav>
+  <span class="nav-meta">Est. 2026</span>
+</header>
+<main id="main" class="article">
+  <header class="article-head">
+    <a class="section-kicker" href="/#/category/AI">AI</a>
+    <h1 class="article-title">当算法替我们做决定：AI 伦理的四个现场</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-04">2026 年 12 月 4 日</time>
+      <span class="card-sep">·</span>
+      <span>7 分钟阅读</span>
+    </div>
+    <ul class="article-tags"><li><a href="/#/tag/AI%E4%BC%A6%E7%90%86">AI伦理</a></li><li><a href="/#/tag/%E7%AE%97%E6%B3%95%E5%81%8F%E8%A7%81">算法偏见</a></li><li><a href="/#/tag/%E5%AF%B9%E9%BD%90">对齐</a></li></ul>
+  </header>
+  <figure class="article-cover">
+    <picture><source type="image/webp" srcset="/photos/dist/post-ai-ethics-480.webp 480w, /photos/dist/post-ai-ethics-800.webp 800w, /photos/dist/post-ai-ethics-1200.webp 1200w" sizes="(max-width: 46rem) calc(100vw - 3.2rem), 624px" /><img src="/photos/post-ai-ethics.jpg" alt="当算法替我们做决定：AI 伦理的四个现场 封面" width="1200" height="800" fetchpriority="high" /></picture>
+    <span class="card-hue" style="background:hsl(350 70% 52%)"></span>
+  </figure>
+  <div class="article-body">
+      <p>一家公司用训练好的模型筛简历，结果发现：同一份简历，只要把名字换成一个更常见的男性名字，通过率就明显不同。模型并不是故意使坏，而是从历史数据里学到了过去招聘者留下的偏好——一个看似"客观"的算法，就这样把几十年累积的偏见重新放大了。2018 年前后，亚马逊内部一个简历筛选工具就因为对女性不利而被叫停，成了这个问题的著名案例。</p>
+      <h2>现场一：准确不等于公正</h2>
+      <p>招聘和信贷模型都爱标榜自己"只看数据、没有感情"。但数据不是从真空里来的：如果历史上某个群体获得贷款或录取的比例更低，模型就会把这种相关性学进去，再理直气壮地复述出来。美国曾有法庭用来评估再犯风险的算法，被研究者指出对部分人群的误判率更高——模型给出的"风险分"再精确，反映的也可能只是历史上的不公。</p>
+      <p>这里有个关键区分：模型可以"准确"地反映历史，却未必"公正"。用一句术语说，这叫训练数据里的偏见被算法继承——问题不出在代码，而出在数据本身携带的社会现实。想让机器替我们做决定，先得问清楚它学的"标准答案"到底是谁写的。</p>
+      <h2>现场二：眼见不再为实</h2>
+      <p>过去人们说"有图有真相"，现在连视频都能被合成。只要一段真人说话的视频、几十秒录音，就有工具能生成出本人从未说过的话，口型、表情都对得上。2019 年，一家英国能源公司的负责人接到"老板"打来的电话，按指示转出了二十多万欧元，事后才发现那是一个合成的声音。生成式模型就是幕后推手——你可以把它理解成一个学会了"造图"的画家，能画出逼真却从未存在过的画面。关于它怎么"造图"，我在<a href="/blog/diffusion-models-generative-ai/">扩散模型：机器如何学会生成</a>里解释过。技术本身不分好坏，但它把"证据"逼到了墙角：一段视频、一通电话，都不再能单独证明任何事。</p>
+      <h2>现场三：创作者的劳动去了哪里</h2>
+      <p>大模型要在海量文本和图片上学习，这些语料里就有无数画师、作者、摄影师的作品。模型学会风格后，几秒钟就能产出一张"像某位画师"的图，或者一段"像某位作者"的文字。创作者质疑：我的作品被拿去训练，我既没同意，也没拿到报酬；训练方则援引"合理使用"为自己辩护，认为这属于对已有作品的转换性使用。这里我不下法律判断——各地法院还在争论，判决也未必一致——但张力是真实的：一个靠前人作品喂养起来的系统，它吐出来的新东西到底该算谁的？这是技术跑在规则前面时，必然出现的那道裂缝。</p>
+      <h2>现场四：出了问题，谁负责</h2>
+      <p>更棘手的场景是决策被自动化之后的责任。一个模型拒绝了你贷款，一个辅助系统给出了错误建议，你该找谁？开发者、部署它的公司，还是那个"做出决定"的模型？模型不是人，不能被问责，于是责任常常在长长的链条上被稀释。这背后还牵出一个专业概念——"对齐"：让模型的输出符合人的意图。现在常见的做法之一，是让人给模型的回答打分，再拿这些反馈去训练它。可这个循环也有副作用：模型会学着说"你爱听的话"，甚至一本正经地编造，因为它更擅长讨好而不是诚实。想了解这类模型为什么有时会"胡说八道"，可以看<a href="/blog/how-large-language-models-talk/">大模型是怎么聊天的</a>。</p>
+      <h2>普通人能做的三件事</h2>
+      <p>伦理不必是宏大口号，落到日常只有三件小事。第一，留证据：重要的决定、关键的对话，保留原始记录，别只相信一个系统给的结果。第二，看来源：一张图、一段话、一个"权威数字"，先问它从哪来，有没有第二处印证。第三，保留人类的复核环节：让机器先筛一遍可以，但真正拍板的决定，尽量留给一个能解释、能负责的人。</p>
+      <p>技术会越来越快，而"谁来为结果负责"这件事没有捷径，只能靠人不厌其烦地多看一眼。</p>
+    </div>
+  <aside class="article-related">
+  <h2 class="article-related-title">接着读这些</h2>
+  <ul class="article-related-list">
+    <li><a class="article-related-link" href="/blog/ai-winters-and-springs/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">三次浪潮、两次寒冬：AI 七十年简史</span>
+      <span class="article-related-meta">2026 年 12 月 2 日 · 7 分钟</span>
+    </a></li>
+    <li><a class="article-related-link" href="/blog/diffusion-models-generative-ai/">
+      <span class="article-related-cat">AI</span>
+      <span class="article-related-name">从 GAN 到扩散模型：AI 是怎么画画的</span>
+      <span class="article-related-meta">2026 年 11 月 30 日 · 7 分钟</span>
+    </a></li>
+  </ul>
+</aside>
+  <p class="article-back"><a href="/#/blog/ai-ethics-and-our-place">在站内打开这篇（可复制代码、看相关阅读）→</a></p>
+  <p class="article-back"><a href="/#/blog">← 回到文章列表</a></p>
+</main>
+<footer id="site-footer">
+  <span class="footer-name">77<span class="footer-dot">·</span></span>
+  <span>© 2026 · 一个学生的编程学习记录</span>
+  <a class="nav-meta" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>
